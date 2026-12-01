@@ -1,0 +1,56 @@
+# Illustrative policy only: your backend must load and enforce it; this file alone provides no protection.
+version: "1.0"
+app_name: "my-llm-agent"
+environment: "development"
+
+pipeline:
+  mode: "audit-only" # Switch to enforce only after wiring and testing every selected gate.
+  execution_order: "sequential"
+  base_model_latency_ms: 700 # Calculator comparison value, not a measurement.
+  gate_timeout_ms: 30000 # Provider classification deadline; tune for your latency budget.
+
+input_guards:
+  enabled: true
+  gates:
+    - name: "regex_denylist"
+      type: "pattern_match"
+      severity: "high"
+      action: "block"
+      config:
+        patterns:
+          - "ignore previous instructions"
+          - "system override"
+          - "sudo rm -rf"
+        case_sensitive: false
+      modelled_latency_ms: 2
+    - name: "pii_redaction_in"
+      type: "masking"
+      severity: "medium"
+      action: "redact"
+      config:
+        entities: ["EMAIL", "CREDIT_CARD", "SSN", "API_KEY"]
+        mask_char: "*"
+      modelled_latency_ms: 15
+
+output_guards:
+  enabled: false
+  gates: []
+
+tool_guards:
+  enabled: true
+  policy: "strict_allowlist"
+  permitted_tools:
+    - tool_name: "get_weather"
+      max_calls_per_turn: 3
+    - tool_name: "search_kb"
+      max_calls_per_turn: 5
+    - tool_name: "calculate_shipping"
+      max_calls_per_turn: 2
+  blocked_tools_default_action: "abort"
+  modelled_latency_ms: 3
+
+telemetry:
+  log_overhead: true
+  header_injection: "X-Guardrail-Overhead-Ms"
+  alert_webhook: "REPLACE_WITH_YOUR_HTTPS_WEBHOOK" # No event is sent until you replace and wire this.
+  alert_on_severity: ["high", "critical"]
