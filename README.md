@@ -84,4 +84,11 @@ The demo does not provide rate limiting, end-user accounts, database permissions
 
 ## Sharing and feedback
 
-No website source, customer information, live credentials or payment infrastructure is included. Published with the owner's approval. No redistribution license is granted yet; ask before reusing or distributing the code. Please report non-sensitive example issues in this repository; do not submit prompts containing personal data or secrets. Security/contact: [get@runtimeguardrails.ai](mailto:get@runtimeguardrails.ai).
+No website source, customer information, live credentials or payment infrastructure is included. Published with the owner's approval. Licensed under MIT; see LICENSE. This examples license does not cover the website source, trademarks or paid services. Please report non-sensitive example issues in this repository; do not submit prompts containing personal data or secrets. Security/contact: [get@runtimeguardrails.ai](mailto:get@runtimeguardrails.ai).
+
+
+## Local Docker streaming companion
+
+See [docker-demo/README.md](docker-demo/README.md) for the tested buffered-SSE sample, startup-validated guardrails.yaml, dashboard and offline pytest suite. It is separate from the YAML calculator schema and the website AI tools. The source is fictional; no provider or real factual verifier is configured. Missing evidence withholds output, and confidence is not evidence. Docker build/run must pass CI before claiming a verified container. CI exports an image artifact only after its build and HTTP checks succeed.
+
+Download the artifact from the pull requests Docker streaming companion check; extract it and run `docker load -i runtimeguardrails-buffered.tar`, then start the companion with `docker compose up -d` from docker-demo. Artifacts expire after seven days.

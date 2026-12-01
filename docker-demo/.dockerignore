@@ -1,0 +1,10 @@
+# Deny all files except the exact demo inputs.
+**
+!Dockerfile
+!requirements.txt
+!buffered_sse.py
+!stream_telemetry.py
+!main.py
+!dashboard.html
+!dashboard.js
+!dashboard.css

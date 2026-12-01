@@ -1,0 +1,18 @@
+# Companion only for buffered_sse.py; not the calculator or paid-audit schema.
+# Startup loading, not hot reload. Install: pip install pyyaml fastapi uvicorn
+# Download Buffered SSE as buffered_sse.py, save this as stream_policy.yaml.
+# Run: uvicorn buffered_sse:create_yaml_demo_app --factory
+# This sample requires your server evidence checker; without one it withholds.
+version: "1.0"
+policy_name: "buffered-evidence-demo"
+fail_mode: "closed"
+stream_guardrails:
+  mode: "buffered"
+  max_response_bytes: 65536
+  max_text_characters: 8000
+  total_timeout_seconds: 10
+  evidence_timeout_seconds: 2
+  require_evidence: true
+  redact_sample_pii: true
+# No arbitrary regex, tool execution, confidence scoring or provider credentials.
+# Fixed fallback notices cannot contain rejected text or custom untrusted data.
