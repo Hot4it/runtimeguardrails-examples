@@ -1,0 +1,4 @@
+# Tested direct dependencies. Lock transitive dependencies before production.
+fastapi==0.165.0
+uvicorn==0.55.0
+PyYAML==6.0.4

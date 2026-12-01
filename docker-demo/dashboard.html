@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local stream status | RuntimeGuardrails.ai</title><link rel="stylesheet" href="/dashboard.css"><script src="/dashboard.js" defer></script></head>
+<body><main><p class="eyebrow">RuntimeGuardrails.ai · local service</p><h1>Stream status</h1>
+<p>Fictional source. No model or website protection. Policy loads at startup; restart after edits.</p>
+<p id="connection" role="status">Connecting…</p>
+<section><h2>Observed since startup</h2><dl id="metrics"></dl><p>Duration is total stream lifecycle, not isolated guardrail overhead.</p></section>
+<section><h2>Configured controls</h2><dl id="controls"></dl></section>
+<section><h2>Local request</h2><label for="prompt">Prompt</label><textarea id="prompt" maxlength="8000">Hello</textarea>
+<div class="actions"><button id="send" type="button">Send prompt</button><button id="attack" type="button">Injection sample</button></div>
+<pre id="result" aria-live="polite">No request sent.</pre><p>Inputs and responses stay in this page; metrics contain counts and durations only. Missing evidence returns a fixed fallback, not a verified answer.</p></section>
+</main></body></html>
